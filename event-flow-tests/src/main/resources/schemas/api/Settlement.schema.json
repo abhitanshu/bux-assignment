@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bux.example/schemas/api/Settlement.schema.json",
+  "title": "Settlement",
+  "type": "object",
+  "required": [
+    "settlementId",
+    "transferId",
+    "amount",
+    "currency",
+    "settledAt"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "settlementId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transferId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "amount": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]{1,2})?$",
+      "description": "Decimal string, at most 2 places. Never a JSON number."
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217"
+    },
+    "settledAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

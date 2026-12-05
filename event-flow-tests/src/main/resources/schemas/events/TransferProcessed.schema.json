@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bux.example/schemas/events/TransferProcessed.schema.json",
+  "title": "TransferProcessed",
+  "type": "object",
+  "required": [
+    "eventId",
+    "eventType",
+    "occurredAt",
+    "transferId",
+    "status",
+    "failureReason"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "eventType": {
+      "const": "TransferProcessed"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "transferId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "SETTLED",
+        "FAILED"
+      ]
+    },
+    "failureReason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "FAILED"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "failureReason": {
+        "type": "string"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "failureReason": {
+        "type": "null"
+      }
+    }
+  }
+}

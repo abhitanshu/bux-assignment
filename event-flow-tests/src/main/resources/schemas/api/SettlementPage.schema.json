@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bux.example/schemas/api/SettlementPage.schema.json",
+  "title": "GET /settlements",
+  "type": "object",
+  "required": [
+    "data",
+    "pagination"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "$ref": "Settlement.schema.json"
+      }
+    },
+    "pagination": {
+      "type": "object",
+      "required": [
+        "page",
+        "pageSize",
+        "totalCount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pageSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

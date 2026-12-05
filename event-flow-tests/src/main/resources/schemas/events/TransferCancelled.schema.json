@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bux.example/schemas/events/TransferCancelled.schema.json",
+  "title": "TransferCancelled",
+  "type": "object",
+  "required": [
+    "eventId",
+    "eventType",
+    "occurredAt",
+    "transferId"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "eventType": {
+      "const": "TransferCancelled"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "transferId": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
