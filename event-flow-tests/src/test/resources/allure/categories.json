@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Skipped: environment lacks a capability",
+    "matchedStatuses": ["skipped"],
+    "messageRegex": "(?s).*environment .* lacks.*"
+  },
+  {
+    "name": "Contract broken: payload does not match its JSON Schema",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": "(?s).*does not match its schema.*"
+  },
+  {
+    "name": "Timed out waiting for an asynchronous step",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": "(?s).*Timed out after .*"
+  },
+  {
+    "name": "Unexpected HTTP status",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": "(?s).*Expected status code.*"
+  },
+  {
+    "name": "Assertion failed",
+    "matchedStatuses": ["failed"]
+  },
+  {
+    "name": "Test infrastructure error (Docker, Kafka, setup)",
+    "matchedStatuses": ["broken"]
+  }
+]
